@@ -96,8 +96,9 @@ reference images below.
   price.
 - That cut happens once per item. An item whose price was already cut is
   never lowered again by later rebirths.
-- Save the vault with **TODO: this rule was cut off. Ask the owner how the
-  vault should be saved before building vault saving.**
+- Save the vault in the player's main save (`DataService`, fields `Vault`
+  and `VaultPets`). Do not give it its own DataStore. (Owner's choice,
+  2026-12-01.)
 
 # What is already in the game
 
@@ -177,9 +178,6 @@ place itself before relying on any detail here, since it keeps changing.
 
 ## Where the current code differs from the rules above
 
-- **Vault:** `VaultService` stores trash only (no Pets tab yet), holds up to
-  150 slots, and a rebirth currently **empties** the vault. That conflicts with
-  the vault and rebirth rules; ask before changing it.
 - **Old Claude comments:** some code comments (for example in UIKit) mention
   rule numbers or reference images from an older CLAUDE.md, such as "Rule 13"
   or "refs 20-25". Ignore them. This file is the only source of rules.
