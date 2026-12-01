@@ -180,8 +180,9 @@ place itself before relying on any detail here, since it keeps changing.
 - **Vault:** `VaultService` stores trash only (no Pets tab yet), holds up to
   150 slots, and a rebirth currently **empties** the vault. That conflicts with
   the vault and rebirth rules; ask before changing it.
-- **Comments in UIKit** point to "Rule 13" and "refs 20-25" from an older
-  CLAUDE.md that is not in this repo.
+- **Old Claude comments:** some code comments (for example in UIKit) mention
+  rule numbers or reference images from an older CLAUDE.md, such as "Rule 13"
+  or "refs 20-25". Ignore them. This file is the only source of rules.
 
 # Owner model style notes
 
