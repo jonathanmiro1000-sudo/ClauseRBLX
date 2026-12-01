@@ -99,6 +99,90 @@ reference images below.
 - Save the vault with **TODO: this rule was cut off. Ask the owner how the
   vault should be saved before building vault saving.**
 
+# What is already in the game
+
+Notes from a survey of the Studio place "Rags to Riches" (placeId
+135707433819491, universe 10779658992) on 2026-12-01, version 0.5.0. Check the
+place itself before relying on any detail here, since it keeps changing.
+
+## Code layout
+
+- Framework: Knit. Server services live in `ServerScriptService.Services`,
+  client controllers in `ReplicatedStorage.Controllers`, shared modules in
+  `ReplicatedStorage.Shared`. Packages (Knit, Promise, Signal, Trove, Janitor,
+  Spring, CameraShaker, Replica, TweenManager and more) are in
+  `ReplicatedStorage.Packages`.
+- Every tuning number lives in `ReplicatedStorage.Shared.Config`. Add new
+  numbers there, not inline.
+- Player saves are handled by `DataService` (DataStore `RagsToRiches_v1`,
+  autosave every 90 s, `MarkDirty` after changes). New saved fields go in its
+  `TEMPLATE`.
+- `ServerStorage.Builders` holds edit-time builder modules (MapBuilder,
+  LobbyKit, StyleKit, UIBuilder, PlotBuilder and others). They run in Studio to
+  build saved objects; they are not runtime spawners. `ServerStorage` also holds
+  several backup folders (LandfillBackup_PreQuarry, ModelBackup, LobbyBackup,
+  OldJunkWalls). Do not delete them without asking.
+
+## Mechanics
+
+- **Areas:** the Junkyard Hub (surface lobby at 0,0,0), the Landfill (an
+  underground terraced quarry around 0,-250,2000) and the Trading Plaza (always
+  a safe zone, reached by the pipe behind the lobby shredder). Travel between
+  them is a Fisch-style chute ride with a circle wipe and a loading screen.
+- **Quarry zones,** each a lower step toward the centre: The Outskirts, Rust
+  Valley, The Glow Pits, Ancient Dump. Elevators link the levels, and a ticket
+  NPC beside each one sells the next level.
+- **Digging:** a timing bar minigame (3 strokes, Perfect / Great / Good /
+  Miss). A flawless dig adds up to +30% weight and +50% luck to the find.
+- **Rarities:** Common, Uncommon, Rare, Epic, Legendary, Mythic, Super Trash.
+  Items also roll variants.
+- **Selling:** the Shred & Sell crusher in the hub. Players can sell the held
+  item or shred the whole bag.
+- **Other systems:** backpack capacity and upgrades, Collection Book pages
+  (+10% cash per completed page), pets from eggs with rolled boosts and sizes,
+  weapons with lobby PvP (Calm Mode, the guide and the Trading Plaza are safe),
+  gadgets, robots, Mega Drops in the Mega Chute Arena, storms, lucky zones,
+  daily streak chest, quests, trading, leaderboards, rebirths and the admin
+  panel.
+- **Pets so far:** TrashPanda, AlleyCat, DumpsterRat, Seagull, Crow,
+  RoboRaccoon, Possum, Pigeon, JunkyardDog, ToxicSlime, ScrapDragon.
+
+## Visual style in the place
+
+- Hub: dusk lighting (ClockTime 18) with purple ambient light, neon magenta,
+  cyan and orange trims on blocky plots, fences and stalls. Post effects in
+  Lighting: Atmosphere, Bloom, SunRays, DepthOfField and a ColorCorrection named
+  `RagsColor` (saturation and contrast +0.12, lavender tint).
+- Landfill: a deep round quarry with stepped terraces, bright toxic-green
+  puddles, rusty barrels, junk piles and blocky trees.
+- `ServerStorage.Builders.StyleKit` holds the "classic" block palettes (leaf,
+  stone, wood greens and browns) used for chunky block trees, stacked stone
+  cliffs and wooden huts.
+
+## UI in the place
+
+- One ScreenGui, `StarterGui.RagsUI`, built by `UIBuilder` and themed by
+  `ReplicatedStorage.Shared.UIKit`. Reuse UIKit helpers for new UI; they reuse
+  objects already saved in StarterGui so hand edits survive.
+- Theme: dark "forge" panels (near-black to warm brown gradient), a thin
+  warm-grey border with corner brackets, and a gold-to-red header bar. Use
+  the colours in `UIKit.T` and `UIKit.C` rather than new ones.
+- Fonts: Titillium Web (bold, caps) for titles, buttons and labels; Merriweather
+  for body text and NPC dialogue.
+- HUD: square menu tiles with coloured gradient frames and big glossy icons
+  (Shop, Weapons, Pets, Book, Calm, Areas), a cash and backpack readout at the
+  bottom left, a Mega Drop timer at the top, a custom hotbar slot and keycap
+  control hints along the bottom.
+- Sound groups in SoundService: UI, Weapons, SFX.
+
+## Where the current code differs from the rules above
+
+- **Vault:** `VaultService` stores trash only (no Pets tab yet), holds up to
+  150 slots, and a rebirth currently **empties** the vault. That conflicts with
+  the vault and rebirth rules; ask before changing it.
+- **Comments in UIKit** point to "Rule 13" and "refs 20-25" from an older
+  CLAUDE.md that is not in this repo.
+
 # Owner model style notes
 
 _None yet. Add notes here each time the owner makes a model._
