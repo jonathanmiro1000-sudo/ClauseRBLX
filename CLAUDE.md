@@ -186,4 +186,18 @@ place itself before relying on any detail here, since it keeps changing.
 
 # Owner model style notes
 
-_None yet. Add notes here each time the owner makes a model._
+_Add notes here each time the owner makes a model._
+
+## Nuke (2026-12-07)
+
+- Owner-made low-poly bomb in Blender: egg-shaped body, nose up, steel neck,
+  four struts and a square tail ring with curved sides. About 9.4 studs tall.
+- Textured with Python (procedural bake, 2048 px atlas, new non-overlapping
+  UVs). Cartoon hazard look, no realistic or scary detail.
+- Palette: cherry-red nose and lower taper (255,52,64), bright yellow body band
+  (255,214,28) with black diagonal hazard stripes, black trefoil badges on four
+  sides, grey rivets, steel neck (92,96,120) with an orange ring, toxic-green
+  glow under the neck, yellow struts.
+- Tail ring: yellow/black hazard stripes outside, red inside, classic studs on
+  the top rim and inlets underneath.
+- Dark panel lines on hard edges only; smooth shading on the rounded body.
